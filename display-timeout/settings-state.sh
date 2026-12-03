@@ -129,7 +129,7 @@ settings_control() {
     for key in $keys; do count=$((count + 1)); done
     journal="${PLUGIN_STATE_DIR:?}/settings-state"
     trap 'rm -f "$journal.tmp"' EXIT
-    case "$event" in enable|run|boot|disable) ;; *) fail 'Unsupported event'; return 1;; esac
+    case "$event" in enable|run|configure|boot|disable) ;; *) fail 'Unsupported event'; return 1;; esac
     if [ "$event" = boot ] && [ "${INJECTOR_INPUT_reapply_on_boot:-true}" = false ]; then
         printf 'Reapply after restart is off.\n'
         return 0

@@ -12,6 +12,19 @@ Personal Apps repository for [ItsMeSamey](https://github.com/ItsMeSamey), includ
 
 The historical `miui-floating-windows` plugin is excluded from the current catalog. Its source and release remain available. Device apply/restore tests do not prove reboot reapplication or every recovery case. Host fault tests cover rollback and external-change preservation separately.
 
+## Personal Apps source
+
+Put each app in its own directory directly under the repository root. For a plugin, track `plugin.json` at the top of that directory together with every hook, helper and asset it needs. Preview reads the tracked files. An explicit import action packages them as-is and opens review before installation. Personal Apps uses a single depth-1 checkout of the repository and of each submodule. This revision has no submodules.
+
+The three tracked app roots are [Animation speed](animation-speed/), [Caffeine](caffeine/), and [Display timeout](display-timeout/). Animation speed and Display timeout use their existing settings transaction for Configure.
+
+Personal Apps packages tracked files as-is. These legacy plugins depend on generated payloads.
+
+- `battery-charge-limit` uses the compiled `native-charge` Rust executable for its supervised amethyst charging monitor. [Source and build recipe](plugins/battery-charge-limit/native/)
+- `cpu-control` declares the compiled `cpu-control-native` Rust executable as its Enable, Run and Disable hook. [Source](plugins/cpu-control/native/) · [Build recipe](plugins/cpu-control/NOTICE.md)
+- `miui-activity-retention` remains in the legacy catalog. Its hook and the runtime's recovery and inspection paths need `activity-lists.jar`, a DEX JAR built from Java sources with `javac` and D8. [Source](plugins/miui-activity-retention/) · [Build recipe](plugins/miui-activity-retention/build.sh)
+- `miui-floating-windows` remains historical and outside the current catalog. Its shell worker needs the generated `agent.js` bundle and the separate `frida-inject` executable. Attachment failed on the tested firmware. [Agent source](plugins/miui-floating-windows/agent-source/) · [Injector build recipe](plugins/miui-floating-windows/build-injector.sh)
+
 ## Release integrity
 
 The public plugin prerelease `plugins-20261122-controls-2` points to source commit `a1ee92c6159004c81159c599486d887c45e0e11f`. Its three ZIPs matched a clean rebuild from committed sources and were checked again after download. The controls-2 catalog pinned Battery, CPU and Caffeine to this release. Battery ordinary replacement was verified on amethyst. The CPU governor results cover the isolated native hook. [Candidate release pins](releases/plugins-20261122-controls-2.json) · [Candidate catalog](https://raw.githubusercontent.com/SmallThingz/injector-plugins/8e99a55a6550c3107c5ac5532de62dceef1a7567/catalog.json).

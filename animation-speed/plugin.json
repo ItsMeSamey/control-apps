@@ -8,7 +8,8 @@
   "hooks": {
     "enable": "hook.sh",
     "run": "hook.sh",
-    "disable": "hook.sh"
+    "disable": "hook.sh",
+    "configure": "hook.sh"
   },
   "triggers": {
     "boot": true,
