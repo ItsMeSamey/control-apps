@@ -1,0 +1,41 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -195,6 +195,6 @@
+ fn run() -> Result<String, String> {
+     let event = env::var("INJECTOR_EVENT").map_err(|_| "Missing hook event.")?;
+-    if !matches!(event.as_str(), "enable" | "run" | "disable" | "probe") {
++    if !matches!(event.as_str(), "enable" | "run" | "disable" | "configure" | "probe") {
+         return Err("Unknown hook event.".into());
+     }
+     if unsafe { getuid() } != 0 {
+--- a/test_hooks.py
++++ b/test_hooks.py
+@@ -73,6 +73,27 @@
+             self.assertEqual(self.active.read_bytes(), b"")
+             self.assertEqual(other_attributes(), drift)
+-
++
++    def test_configure_preserves_original_governor(self):
++        self.call("enable", policy0_governor="schedutil")
++        self.assertEqual(self.active.read_text(), "policy0 scaling_governor walt schedutil\n")
++
++        self.interrupt_readback("exit 1")
++        self.call("configure", ok=False, policy0_governor="performance", policy7_governor="powersave")
++        self.assertTrue((self.journal / "injected").is_file())
++        self.assertEqual(self.value("policy0", "scaling_governor"), "schedutil")
++        self.assertEqual(self.value("policy7", "scaling_governor"), "walt")
++        self.assertEqual(self.active.read_text(), "policy0 scaling_governor walt schedutil\n")
++        self.assertFalse((self.journal / "pending").exists())
++
++        self.call("configure", policy0_governor="performance")
++        self.assertEqual(self.value("policy0", "scaling_governor"), "performance")
++        self.assertEqual(self.active.read_text(), "policy0 scaling_governor walt performance\n")
++
++        self.call("disable")
++        self.assertEqual(self.value("policy0", "scaling_governor"), "walt")
++        self.assertEqual(self.active.read_bytes(), b"")
++        self.assertFalse((self.journal / "pending").exists())
++
+     def handoff(self, first, second):
+         first("enable", policy0_governor="schedutil")
+         self.interrupt_readback('kill -KILL "$PPID"')

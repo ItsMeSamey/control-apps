@@ -14,16 +14,16 @@ The historical `miui-floating-windows` plugin is excluded from the current catal
 
 ## Personal Apps source
 
-Put each app in its own directory directly under the repository root. For a plugin, track `plugin.json` at the top of that directory together with every hook, helper and asset it needs. Preview reads the tracked files. An explicit import action packages them as-is and opens review before installation. Personal Apps uses a single depth-1 checkout of the repository and of each submodule. This revision has no submodules.
+Put each app in its own directory directly under the repository root. For a plugin, track `plugin.json` at the top of that directory together with every hook, helper and asset it needs. An explicit import action packages the Preview snapshot as-is and opens review before installation. Personal Apps uses a single depth-1 checkout of the repository and of each submodule. This revision has no submodules.
 
-The three tracked app roots are [Animation speed](animation-speed/), [Caffeine](caffeine/), and [Display timeout](display-timeout/). Animation speed and Display timeout use their existing settings transaction for Configure.
+The three app roots tracked in this repository are [Animation speed](animation-speed/), [Caffeine](caffeine/), and [Display timeout](display-timeout/). Animation speed and Display timeout use their existing settings transaction for Configure.
 
-Personal Apps packages tracked files as-is. These legacy plugins depend on generated payloads.
+Preview reads indexed paths from the selected checkout's working tree. Its limits are 2 MiB per file and 8 MiB per app. Update requires a clean checkout.
 
-- `battery-charge-limit` uses the compiled `native-charge` Rust executable for its supervised amethyst charging monitor. [Source and build recipe](plugins/battery-charge-limit/native/)
-- `cpu-control` declares the compiled `cpu-control-native` Rust executable as its Enable, Run and Disable hook. [Source](plugins/cpu-control/native/) · [Build recipe](plugins/cpu-control/NOTICE.md)
-- `miui-activity-retention` remains in the legacy catalog. Its hook and the runtime's recovery and inspection paths need `activity-lists.jar`, a DEX JAR built from Java sources with `javac` and D8. [Source](plugins/miui-activity-retention/) · [Build recipe](plugins/miui-activity-retention/build.sh)
-- `miui-floating-windows` remains historical and outside the current catalog. Its shell worker needs the generated `agent.js` bundle and the separate `frida-inject` executable. Attachment failed on the tested firmware. [Agent source](plugins/miui-floating-windows/agent-source/) · [Injector build recipe](plugins/miui-floating-windows/build-injector.sh)
+Battery charge limit and CPU frequency control require locally prepared Android executables. Their templates under `personal-apps/` are inert because that directory has no direct app entry file. Assemble complete app roots and index their files only in the selected disposable Termux checkout. [Local preparation recipe](personal-apps/README.md)
+
+- **MIUI Activity Retention** (`miui-activity-retention`) remains in the legacy catalog. Its hook and recovery paths require `activity-lists.jar`, a DEX JAR built with `javac` and D8. An ordinary manual ZIP import carries no reviewed catalog or local provenance and is ineligible for the reviewed recovery and inventory-deferral paths. Ordinary scheduling remains subject to the runtime's usual eligibility checks. [Source](plugins/miui-activity-retention/) · [Build recipe](plugins/miui-activity-retention/build.sh)
+- `miui-floating-windows` remains historical and excluded from the current catalog. Its shell worker needs both the generated `agent.js` bundle and `frida-inject`. The 23,472,536-byte `frida-inject` executable exceeds both Preview limits. Attachment failed on the tested firmware. [Historical release pin](releases/plugins-20261122-miui-unlimiter-1.json)
 
 ## Release integrity
 

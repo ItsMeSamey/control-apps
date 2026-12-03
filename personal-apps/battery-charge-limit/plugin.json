@@ -1,0 +1,74 @@
+{
+  "id": "battery-charge-limit",
+  "name": "Battery charge limit",
+  "version": "0.1",
+  "description": "Configure a charge window on supported devices. Charging enforcement depends on the battery driver.",
+  "backend": "root",
+  "runtime": "shell",
+  "hooks": {
+    "enable": "hook.sh",
+    "run": "hook.sh",
+    "disable": "hook.sh"
+  },
+  "session": {
+    "protocol": "stdin-lease-v1",
+    "hook": "hook.sh"
+  },
+  "settings": {
+    "fallback": "restart-session"
+  },
+  "quickSettings": {
+    "icon": "battery",
+    "behavior": "toggle"
+  },
+  "ui": {
+    "layout": "accordion",
+    "groups": [
+      {
+        "id": "charging",
+        "label": "Charge window"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "stop_percent",
+        "label": "Stop at or above",
+        "group": "charging",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 80
+      },
+      {
+        "id": "resume_percent",
+        "label": "Resume at or below",
+        "group": "charging",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 75
+      }
+    ],
+    "ranges": [
+      {
+        "id": "charge_window",
+        "label": "Charge window",
+        "lower": "resume_percent",
+        "upper": "stop_percent",
+        "unit": "%",
+        "minGap": 1
+      }
+    ],
+    "presentation": {
+      "icon": "battery",
+      "headline": "{resume_percent}–{stop_percent}%",
+      "description": "Charging enforcement depends on the battery driver.",
+      "sliderUnits": {
+        "stop_percent": "%",
+        "resume_percent": "%"
+      }
+    }
+  }
+}
