@@ -1,0 +1,76 @@
+{
+  "id": "caffeine",
+  "name": "Caffeine",
+  "version": "0.1.3",
+  "author": "SmallThingz",
+  "homepage": "https://github.com/SmallThingz/Injector",
+  "description": "Keep the screen awake across apps.",
+  "backend": "app",
+  "runtime": "native",
+  "hooks": {
+    "enable": "acquire.json",
+    "run": "acquire.json",
+    "disable": "release.json"
+  },
+  "triggers": {
+    "boot": false
+  },
+  "quickSettings": {
+    "icon": "coffee",
+    "behavior": "cycle",
+    "durationInput": "duration"
+  },
+  "ui": {
+    "layout": "accordion",
+    "presentation": {
+      "icon": "plugin",
+      "headline": "{duration}"
+    },
+    "inputs": [
+      {
+        "id": "duration",
+        "label": "Duration",
+        "type": "choice",
+        "default": "1800",
+        "options": [
+          {
+            "value": "1800",
+            "label": "30 min"
+          },
+          {
+            "value": "3600",
+            "label": "1 hour"
+          },
+          {
+            "value": "18000",
+            "label": "5 hours"
+          },
+          {
+            "value": "indefinite",
+            "label": "Unlimited"
+          }
+        ]
+      },
+      {
+        "id": "screen_off_behavior",
+        "label": "Screen off",
+        "type": "choice",
+        "default": "turn_off",
+        "options": [
+          {
+            "value": "turn_off",
+            "label": "Turn off"
+          },
+          {
+            "value": "pause",
+            "label": "Pause"
+          },
+          {
+            "value": "restart",
+            "label": "Restart"
+          }
+        ]
+      }
+    ]
+  }
+}

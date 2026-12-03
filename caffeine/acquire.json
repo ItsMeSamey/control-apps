@@ -1,0 +1,6 @@
+{
+  "action": "keep-screen-on",
+  "operation": "acquire",
+  "durationInput": "duration",
+  "screenOffBehaviorInput": "screen_off_behavior"
+}
