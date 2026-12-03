@@ -1,6 +1,6 @@
-# Injector plugins
+# control-apps
 
-Default catalog for [Injector](https://github.com/SmallThingz/Injector). Plugins install disabled and run only after the user enables them. Root-backed plugins use existing granted root; they do not acquire it.
+Personal Apps repository for [ItsMeSamey](https://github.com/ItsMeSamey), including the legacy catalog for [Injector](https://github.com/SmallThingz/Injector). Plugins install disabled and run only after the user enables them. Root-backed plugins use existing granted root; they do not acquire it.
 
 | Plugin | Device qualification |
 | --- | --- |
